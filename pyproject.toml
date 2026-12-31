@@ -1,0 +1,6 @@
+[project]
+name = "habit-tracker-tui"
+version = "0.1.0"
+dependencies = [
+    "textual",
+]
