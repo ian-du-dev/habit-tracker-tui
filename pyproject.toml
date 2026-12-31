@@ -2,5 +2,8 @@
 name = "habit-tracker-tui"
 version = "0.1.0"
 dependencies = [
-    "textual",
+    "textual"
 ]
+
+[project.scripts]
+habit-tracker-app = "habit_tracker_tui:main"
