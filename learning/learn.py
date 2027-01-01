@@ -7,7 +7,7 @@ from textual.widgets import Header, Footer, Button, Digits
 
 class Stopwatch(HorizontalGroup):
 
-    def compose(self) -> None:
+    def compose(self) -> ComposeResult:
         yield Button("Start", id="start")
         yield Button("Stop", id="stop")
         yield Button("Reset", id="reset")
