@@ -1,0 +1,7 @@
+HabitController {
+    margin: 2;
+}
+
+#delete {
+    dock: right;
+}
