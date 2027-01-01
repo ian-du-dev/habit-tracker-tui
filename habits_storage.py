@@ -4,7 +4,7 @@ HABITS_FILE_NAME = "habits.json"
 
 def load_habits():
     try:
-        with open(HABITS_FILE_NAME, "r") as file:
+        with open(HABITS_FILE_NAME, "r", encoding="utf-8") as file:
             data = json.load(file)
     except FileNotFoundError:
         print("File not found")
@@ -14,7 +14,7 @@ def load_habits():
 
 def save_habits(habits):
     try:
-        with open(HABITS_FILE_NAME, "w") as file:
+        with open(HABITS_FILE_NAME, "w", encoding="utf-8") as file:
             json.dump(habits, file, indent=4)
     except FileNotFoundError:
         print("File not found")

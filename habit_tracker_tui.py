@@ -11,10 +11,11 @@ class HabitController(HorizontalGroup):
     
     def compose(self) -> ComposeResult:
         yield Label(self.habit_name)
-        yield Button("NONE", variant="default")
-        yield Button("HALF", variant="warning")
-        yield Button("FULL", variant="success")
-        yield Button("DELETE", variant="error")
+        # is seperate ids necessary?
+        yield Button("NONE", variant="default", id="none")
+        yield Button("HALF", variant="warning", id="half")
+        yield Button("FULL", variant="success", id="full")
+        yield Button("DELETE", variant="error", id="delete")
 
 class HabitTrackerApp(App):
 
@@ -28,11 +29,17 @@ class HabitTrackerApp(App):
         yield VerticalScroll(
             HabitController("stay hydrated dummy"), 
             HabitController("chill out"), 
-            HabitController("code something for hack club!")
+            HabitController("code something for hack club!"),
+            id="habit-controllers"
         )
     
+    # TODO let user input new habits
     def action_new_habit(self) -> None:
-        print("new habit")
+        self.query_one("#habit-controllers").mount(HabitController("new habit"))
+    
+    # to override annoying popup
+    def action_help_quit(self) -> None:
+        self.exit()
 
 def main():
     habits = habits_storage.load_habits()
