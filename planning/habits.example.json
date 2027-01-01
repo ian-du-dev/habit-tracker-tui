@@ -1,4 +1,5 @@
 {
+    "habits":["drink water", "sleep"],
     "2026-12-29":{
         "drink water":"h",
         "sleep":"f"
